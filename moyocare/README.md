@@ -12,7 +12,7 @@ PHP 8.1+ (tested on 8.3), MySQL 8 or MariaDB 10.4+, Apache. No Composer packages
 3. Make sure Apache's rewrite module is on: tray icon, Apache, Apache modules, tick `rewrite_module`.
    (It is on by default in most WAMP builds. The folder's `.htaccess` files need `AllowOverride All`, which WAMP sets for `www`.)
 4. Check PHP extensions: tray icon, PHP, PHP extensions, tick `pdo_mysql` and `mbstring` (both are normally on).
-5. Open **http://localhost/moyocare/** in your browser. First visit opens the installer.
+5. On the server itself, open **http://localhost/moyocare/** in your browser. First visit opens the installer; it is not available from other computers.
 6. Leave the database settings as they are (host `127.0.0.1`, port `3306`, user `root`, empty password), type a database name
    (`moyocare_db`), then enter your name, email and a password of at least 10 characters. Click **Install MoyoCare**.
 7. Sign in. The installer locks itself when it finishes.

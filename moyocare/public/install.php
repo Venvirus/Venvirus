@@ -19,6 +19,13 @@ header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: SAMEORIGIN');
 header("Content-Security-Policy: default-src 'self'; img-src 'self' data:; frame-ancestors 'self'; form-action 'self'");
 header('Cache-Control: no-store');
+
+$clientAddress = $_SERVER['REMOTE_ADDR'] ?? '';
+if (!in_array($clientAddress, ['127.0.0.1', '::1'], true)) {
+    http_response_code(403);
+    exit('The installer is only available from the server itself.');
+}
+
 Session::start();
 Session::rotateFormState();
 
@@ -91,7 +98,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && $ready) {
             }
 
             $quote = static fn (string $v): string => str_contains($v, '"') ? "'" . $v . "'" : '"' . $v . '"';
-            $env = "APP_NAME=MoyoCare\nAPP_ENV=local\nAPP_DEBUG=true\nAPP_URL=\n\n"
+            $env = "APP_NAME=MoyoCare\nAPP_ENV=local\nAPP_DEBUG=false\nAPP_URL=\n\n"
                 . "DB_HOST={$in['db_host']}\nDB_PORT={$in['db_port']}\nDB_NAME={$in['db_name']}\nDB_USER={$in['db_user']}\nDB_PASS=" . $quote($in['db_pass']) . "\n\nMAIL_DRIVER=log\n";
             if (@file_put_contents(ROOT . '/.env', $env, LOCK_EX) === false) {
                 throw new RuntimeException('Database was created, but .env could not be written. Create .env by hand from .env.example.');
