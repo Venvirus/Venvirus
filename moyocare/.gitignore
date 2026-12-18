@@ -1,0 +1,7 @@
+.env
+storage/logs/*
+!storage/logs/.gitkeep
+storage/installed.lock
+storage/private/*
+!storage/private/.gitkeep
+vendor/
